@@ -1,0 +1,65 @@
+{
+  "agent_name": "Stock Analysis Coordinator",
+  "agent_id": "699833616845a1d1b8a25962",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "portfolio_summary": {
+            "type": "object",
+            "properties": {
+              "overall_sentiment": { "type": "string" },
+              "market_themes": { "type": "string" },
+              "analysis_date": { "type": "string" },
+              "stocks_analyzed": { "type": "string" }
+            },
+            "required": ["overall_sentiment", "market_themes", "analysis_date", "stocks_analyzed"],
+            "additionalProperties": false
+          },
+          "stock_analyses": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "ticker": { "type": "string" },
+                "company_name": { "type": "string" },
+                "current_price": { "type": "string" },
+                "daily_change": { "type": "string" },
+                "recommendation": { "type": "string" },
+                "confidence": { "type": "string" },
+                "recommendation_reasoning": { "type": "string" },
+                "price_summary": { "type": "string" },
+                "technical_summary": { "type": "string" },
+                "sentiment_overview": { "type": "string" },
+                "sentiment_score": { "type": "string" },
+                "fundamental_highlights": { "type": "string" },
+                "valuation": { "type": "string" },
+                "key_risks": { "type": "string" },
+                "key_catalysts": { "type": "string" }
+              },
+              "required": [
+                "ticker", "company_name", "current_price", "daily_change",
+                "recommendation", "confidence", "recommendation_reasoning",
+                "price_summary", "technical_summary", "sentiment_overview",
+                "sentiment_score", "fundamental_highlights", "valuation",
+                "key_risks", "key_catalysts"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "email_status": { "type": "string" },
+          "briefing_summary": { "type": "string" }
+        },
+        "required": ["portfolio_summary", "stock_analyses", "email_status", "briefing_summary"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

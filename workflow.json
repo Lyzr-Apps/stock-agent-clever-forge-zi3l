@@ -1,0 +1,59 @@
+{
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "User Watchlist / Schedule Trigger",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "manager_agent",
+        "type": "Agent",
+        "label": "Stock Analysis Coordinator",
+        "nodeCategory": "agent",
+        "agent_id": "699833616845a1d1b8a25962"
+      },
+      {
+        "id": "market_data_agent",
+        "type": "Agent",
+        "label": "Market Data Agent",
+        "nodeCategory": "agent",
+        "agent_id": "6998332f9001d9f46a0ef3a8"
+      },
+      {
+        "id": "news_sentiment_agent",
+        "type": "Agent",
+        "label": "News Sentiment Agent",
+        "nodeCategory": "agent",
+        "agent_id": "6998332f9001d9f46a0ef3aa"
+      },
+      {
+        "id": "fundamentals_agent",
+        "type": "Agent",
+        "label": "Fundamentals Agent",
+        "nodeCategory": "agent",
+        "agent_id": "6998332f6b3b90a00be025aa"
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Email Briefing / Dashboard",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      { "source": "input_node", "target": "manager_agent" },
+      { "source": "manager_agent", "target": "market_data_agent" },
+      { "source": "manager_agent", "target": "news_sentiment_agent" },
+      { "source": "manager_agent", "target": "fundamentals_agent" },
+      { "source": "manager_agent", "target": "output_node" }
+    ],
+    "agent_mappings": {
+      "manager_agent": "699833616845a1d1b8a25962",
+      "market_data_agent": "6998332f9001d9f46a0ef3a8",
+      "news_sentiment_agent": "6998332f9001d9f46a0ef3aa",
+      "fundamentals_agent": "6998332f6b3b90a00be025aa"
+    }
+  }
+}

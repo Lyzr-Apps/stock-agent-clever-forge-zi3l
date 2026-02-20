@@ -1,0 +1,56 @@
+{
+  "agent_name": "News Sentiment Agent",
+  "agent_id": "6998332f9001d9f46a0ef3aa",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "stocks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "ticker": { "type": "string" },
+                "company_name": { "type": "string" },
+                "overall_sentiment": { "type": "string" },
+                "sentiment_score": { "type": "string" },
+                "key_headlines": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "headline": { "type": "string" },
+                      "summary": { "type": "string" },
+                      "source": { "type": "string" }
+                    },
+                    "required": ["headline", "summary", "source"],
+                    "additionalProperties": false
+                  }
+                },
+                "analyst_ratings": { "type": "string" },
+                "earnings_data": { "type": "string" },
+                "catalysts": { "type": "string" },
+                "risks": { "type": "string" }
+              },
+              "required": [
+                "ticker", "company_name", "overall_sentiment", "sentiment_score",
+                "key_headlines", "analyst_ratings", "earnings_data", "catalysts", "risks"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "summary": { "type": "string" }
+        },
+        "required": ["stocks", "summary"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

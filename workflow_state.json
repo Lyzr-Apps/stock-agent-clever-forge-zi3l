@@ -1,0 +1,57 @@
+{
+  "app_name": "StockPulse",
+  "manager_agent_id": "699833616845a1d1b8a25962",
+  "sub_agent_ids": [
+    "6998332f9001d9f46a0ef3a8",
+    "6998332f9001d9f46a0ef3aa",
+    "6998332f6b3b90a00be025aa"
+  ],
+  "agents": {
+    "699833616845a1d1b8a25962": {
+      "name": "Stock Analysis Coordinator",
+      "role": "manager",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "tools": ["GMAIL_SEND_EMAIL"],
+      "managed_agents": [
+        { "agent_id": "6998332f9001d9f46a0ef3a8", "name": "Market Data Agent" },
+        { "agent_id": "6998332f9001d9f46a0ef3aa", "name": "News Sentiment Agent" },
+        { "agent_id": "6998332f6b3b90a00be025aa", "name": "Fundamentals Agent" }
+      ]
+    },
+    "6998332f9001d9f46a0ef3a8": {
+      "name": "Market Data Agent",
+      "role": "sub-agent",
+      "provider": "perplexity",
+      "model": "sonar-pro",
+      "tools": []
+    },
+    "6998332f9001d9f46a0ef3aa": {
+      "name": "News Sentiment Agent",
+      "role": "sub-agent",
+      "provider": "perplexity",
+      "model": "sonar-pro",
+      "tools": []
+    },
+    "6998332f6b3b90a00be025aa": {
+      "name": "Fundamentals Agent",
+      "role": "sub-agent",
+      "provider": "perplexity",
+      "model": "sonar-pro",
+      "tools": []
+    }
+  },
+  "schedule_id": "69983368399dfadeac37c8be",
+  "schedules": {
+    "69983368399dfadeac37c8be": {
+      "agent_id": "699833616845a1d1b8a25962",
+      "agent_name": "Stock Analysis Coordinator",
+      "cron_expression": "0 7 * * *",
+      "timezone": "America/New_York",
+      "description": "Daily morning briefing at 7:00 AM ET",
+      "is_active": true,
+      "max_retries": 2,
+      "retry_delay": 300
+    }
+  }
+}

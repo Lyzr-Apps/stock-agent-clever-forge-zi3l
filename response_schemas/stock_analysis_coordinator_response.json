@@ -1,0 +1,66 @@
+{
+  "agent_name": "Stock Analysis Coordinator",
+  "agent_id": "699833616845a1d1b8a25962",
+  "description": "Coordinates all sub-agents, passes watchlist stocks, aggregates market data, news sentiment, fundamentals, and technical analysis into a single structured morning briefing with actionable recommendations. Sends the final report via Gmail.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "portfolio_summary": {
+      "overall_sentiment": "string",
+      "market_themes": "string",
+      "analysis_date": "string",
+      "stocks_analyzed": "string"
+    },
+    "stock_analyses": [
+      {
+        "ticker": "string",
+        "company_name": "string",
+        "current_price": "string",
+        "daily_change": "string",
+        "recommendation": "string",
+        "confidence": "string",
+        "recommendation_reasoning": "string",
+        "price_summary": "string",
+        "technical_summary": "string",
+        "sentiment_overview": "string",
+        "sentiment_score": "string",
+        "fundamental_highlights": "string",
+        "valuation": "string",
+        "key_risks": "string",
+        "key_catalysts": "string"
+      }
+    ],
+    "email_status": "string",
+    "briefing_summary": "string"
+  },
+  "example_response": {
+    "portfolio_summary": {
+      "overall_sentiment": "sample string",
+      "market_themes": "sample string",
+      "analysis_date": "sample string",
+      "stocks_analyzed": "sample string"
+    },
+    "stock_analyses": [
+      {
+        "ticker": "sample string",
+        "company_name": "sample string",
+        "current_price": "sample string",
+        "daily_change": "sample string",
+        "recommendation": "sample string",
+        "confidence": "sample string",
+        "recommendation_reasoning": "sample string",
+        "price_summary": "sample string",
+        "technical_summary": "sample string",
+        "sentiment_overview": "sample string",
+        "sentiment_score": "sample string",
+        "fundamental_highlights": "sample string",
+        "valuation": "sample string",
+        "key_risks": "sample string",
+        "key_catalysts": "sample string"
+      }
+    ],
+    "email_status": "sample string",
+    "briefing_summary": "sample string"
+  }
+}

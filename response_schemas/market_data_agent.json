@@ -1,0 +1,52 @@
+{
+  "agent_name": "Market Data Agent",
+  "agent_id": "6998332f9001d9f46a0ef3a8",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "stocks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "ticker": { "type": "string" },
+                "company_name": { "type": "string" },
+                "current_price": { "type": "string" },
+                "daily_change": { "type": "string" },
+                "daily_change_percent": { "type": "string" },
+                "volume": { "type": "string" },
+                "avg_volume": { "type": "string" },
+                "week_52_high": { "type": "string" },
+                "week_52_low": { "type": "string" },
+                "rsi_14": { "type": "string" },
+                "macd_signal": { "type": "string" },
+                "ma_50": { "type": "string" },
+                "ma_200": { "type": "string" },
+                "support_level": { "type": "string" },
+                "resistance_level": { "type": "string" }
+              },
+              "required": [
+                "ticker", "company_name", "current_price", "daily_change",
+                "daily_change_percent", "volume", "avg_volume", "week_52_high",
+                "week_52_low", "rsi_14", "macd_signal", "ma_50", "ma_200",
+                "support_level", "resistance_level"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "summary": { "type": "string" }
+        },
+        "required": ["stocks", "summary"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "agent_name": "Fundamentals Agent",
+  "agent_id": "6998332f6b3b90a00be025aa",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "stocks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "ticker": { "type": "string" },
+                "company_name": { "type": "string" },
+                "pe_ratio_trailing": { "type": "string" },
+                "pe_ratio_forward": { "type": "string" },
+                "eps_ttm": { "type": "string" },
+                "revenue_growth_yoy": { "type": "string" },
+                "market_cap": { "type": "string" },
+                "dividend_yield": { "type": "string" },
+                "price_to_book": { "type": "string" },
+                "debt_to_equity": { "type": "string" },
+                "free_cash_flow": { "type": "string" },
+                "sector": { "type": "string" },
+                "industry": { "type": "string" },
+                "sector_performance": { "type": "string" },
+                "valuation_assessment": { "type": "string" },
+                "valuation_reasoning": { "type": "string" }
+              },
+              "required": [
+                "ticker", "company_name", "pe_ratio_trailing", "pe_ratio_forward",
+                "eps_ttm", "revenue_growth_yoy", "market_cap", "dividend_yield",
+                "price_to_book", "debt_to_equity", "free_cash_flow", "sector",
+                "industry", "sector_performance", "valuation_assessment", "valuation_reasoning"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "market_context": { "type": "string" },
+          "summary": { "type": "string" }
+        },
+        "required": ["stocks", "market_context", "summary"],
+        "additionalProperties": false
+      }
+    }
+  }
+}
